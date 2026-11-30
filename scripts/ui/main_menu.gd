@@ -1,6 +1,6 @@
 extends Control
 
-## Hauptmenü: Key-Art mit Partikeln, Titel-Logo, Pinselstrich-Schaltflächen, Coach-Karten und Optionen/Credits.
+## Hauptmenü: Key-Art mit Partikeln, Titel-Logo, Pinselstrich-Schaltflächen und Optionen/Credits.
 ## Bedienbar per Tastatur, Gamepad, Maus und Touch.
 
 const BG_PATH := "res://assets/ui/menu_bg.png"
@@ -8,23 +8,13 @@ const BG_FALLBACK := "res://assets/environments/dojo/bg_garden.png"
 const LOGO_PATH := "res://assets/ui/title_logo.png"
 const HELP := "A/D laufen · Leertaste springen · J/K Schlag · Shift Dash\nL Block · F Griff · Q Geist · E Sprechen · Esc Pause"
 
-# Name, Rolle, Disziplinen, Porträt
-const COACHES := [
-	["MO", "HEADCOACH", "BJJ · NOGI · MMA\nKICKBOXEN", "mo_portrait"],
-	["ANDRE", "COACH", "BJJ · NOGI · MMA", "andre_portrait"],
-	["MATTHIAS", "CO/COACH", "BJJ · NOGI", "matthias_portrait"],
-	["ARMAN", "INKLUSIONS COACH", "BJJ · GRAPPLING\nMMA", "arman_portrait"],
-	["VITALI", "CO/COACH", "BJJ · NOGI · MMA", "vitali_portrait"],
-	["KEVIN", "KIDS COACH", "BJJ · GRAPPLING", "kevin_portrait"],
-]
-const CREDITS := "MORILLA RUMBLE\nEin Jiu-Jitsu-Metroidvania\n\nCoaches: Mo · Andre · Matthias · Arman · Vitali · Kevin\n\nEngine: Godot 4\nGrafik: ComfyUI (Qwen Image)\nMusik: CC0-Tracks"
+const CREDITS := "MORILLA RUMBLE\nEin Jiu-Jitsu-Metroidvania\n\nCoaches: Mo · Andre · Matthias · Arman · Vitali · Kevin\n\nEngine: Godot 4\nGrafik: ComfyUI (Qwen Image)\nMusik: synthetischer Trap & Hip-Hop (tools/gen_music.py)"
 
 var _settings: Dictionary
 var _has_progress := false
 var _bg: TextureRect
 var _logo: Control
 var _menu: VBoxContainer
-var _cards: HBoxContainer
 var _footer: HBoxContainer
 var _petals: CPUParticles2D
 var _embers: CPUParticles2D
@@ -46,7 +36,6 @@ func _ready() -> void:
 	_build_background()
 	_build_logo()
 	_build_menu()
-	_build_cards()
 	_build_footer()
 	resized.connect(_layout_fx)
 	_layout_fx()
@@ -211,25 +200,6 @@ func _add_button(label: String, action: Callable) -> BrushButton:
 	return b
 
 
-func _build_cards() -> void:
-	_cards = HBoxContainer.new()
-	_cards.anchor_left = 0.405
-	_cards.anchor_right = 0.985
-	_cards.anchor_top = 0.625
-	_cards.anchor_bottom = 0.885
-	_cards.add_theme_constant_override("separation", 12)
-	add_child(_cards)
-	for c: Array in COACHES:
-		var card := CoachCard.new()
-		card.coach_name = c[0]
-		card.role = c[1]
-		card.skills = c[2]
-		var path := "res://assets/ui/%s.png" % c[3]
-		if ResourceLoader.exists(path):
-			card.portrait = load(path)
-		_cards.add_child(card)
-
-
 func _build_footer() -> void:
 	_footer = HBoxContainer.new()
 	_footer.anchor_left = 0.42
@@ -290,7 +260,7 @@ func _intro() -> void:
 	tw.tween_property(_logo, "scale", Vector2.ONE, 0.9).set_trans(Tween.TRANS_BACK).set_ease(Tween.EASE_OUT)
 	tw.chain().tween_callback(_start_breathing)
 	var delay := 0.35
-	for node: Control in _menu.get_children() + _cards.get_children():
+	for node: Control in _menu.get_children():
 		node.modulate.a = 0.0
 		var t := create_tween()
 		t.tween_interval(delay)

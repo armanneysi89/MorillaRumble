@@ -1,4 +1,4 @@
-"""Synthetisiert alle Soundeffekte für Morilla Rumble (numpy/scipy, keine Fremdsamples). Musik: tools/get_music.sh.
+"""Synthetisiert alle Soundeffekte für Morilla Rumble (numpy/scipy, keine Fremdsamples). Musik: tools/gen_music.py.
 
 Klangaufbau: Jeder Effekt besteht aus mehreren Schichten statt aus einem einzelnen Sinus:
   transient  kurzer Klick (Anschlag, Schärfe)
@@ -501,6 +501,21 @@ def sfx_checkpoint():
     return fade(reverb(x, 1.0, 0.32, 5000), r=0.15)
 
 
+def sfx_bell_ring():
+    """Quest-Glocke: heller Bronzeanschlag mit schwebenden Teiltönen und langem Nachklang."""
+    x = mix(click(0.01, 4000, 0.002) * 0.5,
+            modal([523, 1046 * 1.003, 1390, 2093, 2780], 2.2, [1.4, 1.0, 0.7, 0.45, 0.3],
+                  [1.0, 0.55, 0.45, 0.25, 0.15], detune=1.8) * 0.75)
+    return fade(reverb(x, 1.4, 0.3, 6000), r=0.25)
+
+
+def sfx_quest_done():
+    """Quest abgeschlossen: kurze aufsteigende Glockenfolge über einem warmen Sub."""
+    parts = [at(bell(hz(m), 0.9, 0.4) * 0.38, 0.11 * i) for i, m in enumerate((67, 71, 74, 79, 83))]
+    x = mix(*parts, sub(98, 49, 0.6, 0.18) * 0.45)
+    return fade(reverb(x, 1.2, 0.32, 6000), r=0.2)
+
+
 # ------------------------------------------------------------------ Varianten
 
 def pitch_shift(x, semitones):
@@ -559,6 +574,8 @@ SFX = {
     # Neue Elemente der Level-Erweiterung.
     "crate_break": sfx_crate_break, "spring": sfx_spring, "gem": sfx_gem, "wind": sfx_wind,
     "spike": sfx_spike, "checkpoint": sfx_checkpoint,
+    # Nebenquests.
+    "bell_ring": sfx_bell_ring, "quest_done": sfx_quest_done,
 }
 
 

@@ -12,6 +12,7 @@
 [ext_resource type="Script" uid="uid://dcc3nyaout0by" path="res://scripts/levels/bamboo_level.gd" id="10"]
 [ext_resource type="Script" uid="uid://b7ex0htvwk5oj" path="res://scripts/levels/level_backdrop.gd" id="11"]
 [ext_resource type="Script" path="res://scripts/levels/level_element.gd" id="12"]
+[ext_resource type="Script" path="res://scripts/levels/level_npc.gd" id="13"]
 
 [node name="BambooLevel" type="Node2D" unique_id=1014147883]
 script = ExtResource("10")
@@ -21,7 +22,7 @@ z_index = -100
 position = Vector2(-151, -968)
 scale = Vector2(2, 2)
 script = ExtResource("11")
-level_width = 12000.0
+level_width = 13400.0
 far_background = "res://assets/environments/bamboo/bg_bamboo.png"
 pillar_path = "res://assets/environments/bamboo/props/bamboo_stalks.png"
 pillar_tint = Color(0.5, 0.72, 0.78, 0.85)
@@ -50,7 +51,7 @@ sprite = "res://assets/environments/bamboo/props/sauna_house.png"
 sprite_height = 820.0
 
 [node name="Gate" type="Node2D" parent="." unique_id=1572233954]
-position = Vector2(9200, 800)
+position = Vector2(13200, 800)
 script = ExtResource("8")
 label = "Ausgang"
 sprite = "res://assets/environments/dojo/props/gate.png"
@@ -134,7 +135,7 @@ width = 460.0
 position = Vector2(7050, 800)
 script = ExtResource("1")
 kind = 3
-width = 2350.0
+width = 2050.0
 
 [node name="Federplateau" type="Node2D" parent="Plattformen"]
 position = Vector2(1500, 420)
@@ -149,31 +150,31 @@ kind = 4
 width = 420.0
 
 [node name="StegOst1" type="Node2D" parent="Plattformen"]
-position = Vector2(7600, 640)
+position = Vector2(11600, 640)
 script = ExtResource("1")
 kind = 4
 width = 220.0
 
 [node name="StegOst2" type="Node2D" parent="Plattformen"]
-position = Vector2(7920, 490)
+position = Vector2(11920, 490)
 script = ExtResource("1")
 kind = 4
 width = 220.0
 
 [node name="StegOst3" type="Node2D" parent="Plattformen"]
-position = Vector2(8240, 340)
+position = Vector2(12240, 340)
 script = ExtResource("1")
 kind = 4
 width = 220.0
 
 [node name="StegOst4" type="Node2D" parent="Plattformen"]
-position = Vector2(8560, 200)
+position = Vector2(12560, 200)
 script = ExtResource("1")
 kind = 4
 width = 240.0
 
 [node name="WipfelOst" type="Node2D" parent="Plattformen"]
-position = Vector2(8700, 200)
+position = Vector2(12700, 200)
 script = ExtResource("1")
 kind = 4
 width = 300.0
@@ -324,14 +325,14 @@ flip = true
 
 [node name="bamboo_cluster11" type="Node2D" parent="Dekor" unique_id=664139693]
 z_index = -3
-position = Vector2(8000, 800)
+position = Vector2(12000, 800)
 script = ExtResource("2")
 kind = "bamboo_cluster"
 height = 780.0
 
 [node name="bamboo_cluster12" type="Node2D" parent="Dekor" unique_id=1404379831]
 z_index = -3
-position = Vector2(8700, 800)
+position = Vector2(12700, 800)
 script = ExtResource("2")
 kind = "bamboo_cluster"
 height = 840.0
@@ -346,7 +347,7 @@ height = 240.0
 
 [node name="stone_lantern10" type="Node2D" parent="Dekor" unique_id=1359757919]
 z_index = -1
-position = Vector2(8300, 800)
+position = Vector2(12300, 800)
 script = ExtResource("2")
 kind = "stone_lantern"
 height = 240.0
@@ -354,7 +355,7 @@ flip = true
 
 [node name="stone_lantern11" type="Node2D" parent="Dekor" unique_id=1080057409]
 z_index = -1
-position = Vector2(8950, 800)
+position = Vector2(12950, 800)
 script = ExtResource("2")
 kind = "stone_lantern"
 height = 240.0
@@ -382,7 +383,7 @@ script = ExtResource("3")
 text = "Vor dir lauert eine Gruppe. Genau dafür ist der Oktopus-Geist da – danach sind sie leichte Beute."
 
 [node name="Hinweis5" type="Node2D" parent="Hinweise" unique_id=1771728962]
-position = Vector2(7150, 800)
+position = Vector2(11150, 800)
 script = ExtResource("3")
 text = "Die Arena kommt in zwei Wellen. Beschwöre den Geist, wenn du umzingelt bist, und warte seine Abklingzeit ab."
 
@@ -514,7 +515,7 @@ kind = "gem"
 id = "bamboo_gem_wind"
 
 [node name="KristallWipfelOst" type="Node2D" parent="Elemente"]
-position = Vector2(8850, 90)
+position = Vector2(12850, 90)
 script = ExtResource("12")
 kind = "gem"
 id = "bamboo_gem_east"
@@ -532,7 +533,7 @@ script = ExtResource("5")
 id = "cp_ridge"
 
 [node name="cp_arena" type="Node2D" parent="Checkpoints" unique_id=102718780]
-position = Vector2(7150, 800)
+position = Vector2(11150, 800)
 script = ExtResource("5")
 id = "cp_arena"
 
@@ -614,3 +615,268 @@ patrol_range = 80.0
 position = Vector2(1430, 0)
 script = ExtResource("4")
 patrol_range = 80.0
+
+[node name="Kraeutergarten" type="Node2D" parent="."]
+
+[node name="HainStufe1" type="Node2D" parent="Kraeutergarten"]
+script = ExtResource("1")
+position = Vector2(8070, 650)
+kind = 4
+width = 230.0
+
+[node name="HainStufe2" type="Node2D" parent="Kraeutergarten"]
+script = ExtResource("1")
+position = Vector2(8390, 500)
+kind = 4
+width = 230.0
+
+[node name="HainStufe3" type="Node2D" parent="Kraeutergarten"]
+script = ExtResource("1")
+position = Vector2(8710, 360)
+kind = 4
+width = 240.0
+
+[node name="HainBruecke" type="Node2D" parent="Kraeutergarten"]
+script = ExtResource("1")
+position = Vector2(9000, 240)
+kind = 4
+width = 560.0
+
+[node name="HainBoden2" type="Node2D" parent="Kraeutergarten"]
+script = ExtResource("1")
+position = Vector2(9380, 800)
+kind = 3
+width = 1220.0
+
+[node name="HainFeder" type="Node2D" parent="Kraeutergarten"]
+script = ExtResource("12")
+position = Vector2(9850, 800)
+kind = "spring"
+
+[node name="HainFederturm" type="Node2D" parent="Kraeutergarten"]
+script = ExtResource("1")
+position = Vector2(9740, 110)
+kind = 4
+width = 320.0
+
+[node name="HainAufwind" type="Node2D" parent="Kraeutergarten"]
+script = ExtResource("12")
+position = Vector2(11070, 800)
+kind = "wind"
+height = 950.0
+
+[node name="HainWindwipfel" type="Node2D" parent="Kraeutergarten"]
+script = ExtResource("1")
+position = Vector2(10940, -100)
+kind = 4
+width = 400.0
+
+[node name="HainStachel" type="Node2D" parent="Kraeutergarten"]
+script = ExtResource("12")
+position = Vector2(10180, 800)
+kind = "spike"
+
+[node name="cp_grove" type="Node2D" parent="Kraeutergarten"]
+script = ExtResource("5")
+position = Vector2(7750, 800)
+id = "cp_grove"
+
+[node name="Lin" type="Node2D" parent="Kraeutergarten"]
+script = ExtResource("13")
+position = Vector2(8040, 800)
+label = "Lin (Quests: Blaue Rivalen, Windspiele)"
+character = "lin"
+
+[node name="HainItem1" type="Node2D" parent="Kraeutergarten"]
+script = ExtResource("6")
+position = Vector2(9300, 150)
+id = "bamboo_lotus_1"
+kind = "lotus"
+
+[node name="HainItem2" type="Node2D" parent="Kraeutergarten"]
+script = ExtResource("6")
+position = Vector2(9850, 20)
+id = "bamboo_lotus_2"
+kind = "lotus"
+
+[node name="HainItem3" type="Node2D" parent="Kraeutergarten"]
+script = ExtResource("6")
+position = Vector2(11160, -190)
+id = "bamboo_lotus_3"
+kind = "lotus"
+
+[node name="HainGlocke1" type="Node2D" parent="Kraeutergarten"]
+script = ExtResource("12")
+position = Vector2(10000, 110)
+kind = "bell"
+id = "bamboo_chime_2"
+content = "bamboo"
+
+[node name="HainGlocke2" type="Node2D" parent="Kraeutergarten"]
+script = ExtResource("12")
+position = Vector2(8860, 800)
+kind = "bell"
+id = "bamboo_chime_3"
+content = "bamboo"
+
+[node name="HainGegner1" type="Node2D" parent="Kraeutergarten"]
+script = ExtResource("4")
+position = Vector2(8500, 800)
+patrol_range = 130.0
+enemy_type = "rival"
+
+[node name="HainGegner2" type="Node2D" parent="Kraeutergarten"]
+script = ExtResource("4")
+position = Vector2(8880, 800)
+patrol_range = 110.0
+
+[node name="HainGegner3" type="Node2D" parent="Kraeutergarten"]
+script = ExtResource("4")
+position = Vector2(9560, 800)
+patrol_range = 110.0
+enemy_type = "rival"
+
+[node name="HainGegner4" type="Node2D" parent="Kraeutergarten"]
+script = ExtResource("4")
+position = Vector2(10050, 800)
+patrol_range = 110.0
+
+[node name="HainGegner5" type="Node2D" parent="Kraeutergarten"]
+script = ExtResource("4")
+position = Vector2(10460, 800)
+patrol_range = 70.0
+enemy_type = "rival"
+
+[node name="HainGegner6" type="Node2D" parent="Kraeutergarten"]
+script = ExtResource("4")
+position = Vector2(11200, 800)
+patrol_range = 110.0
+
+[node name="HainKiste1" type="Node2D" parent="Kraeutergarten"]
+script = ExtResource("12")
+position = Vector2(9030, 800)
+kind = "crate"
+id = "bamboo_crate_c"
+content = "gem"
+
+[node name="HainKiste2" type="Node2D" parent="Kraeutergarten"]
+script = ExtResource("12")
+position = Vector2(10930, 800)
+kind = "crate"
+id = "bamboo_crate_d"
+content = "tea"
+
+[node name="Hainmoon_shrine1" type="Node2D" parent="Kraeutergarten"]
+z_index = -3
+script = ExtResource("2")
+position = Vector2(8250, 800)
+kind = "moon_shrine"
+height = 420.0
+
+[node name="Hainlotus_pond2" type="Node2D" parent="Kraeutergarten"]
+z_index = -1
+script = ExtResource("2")
+position = Vector2(8700, 805)
+kind = "lotus_pond"
+height = 170.0
+
+[node name="Hainbamboo_cluster3" type="Node2D" parent="Kraeutergarten"]
+z_index = -3
+script = ExtResource("2")
+position = Vector2(9250, 810)
+kind = "bamboo_cluster"
+height = 900.0
+
+[node name="Hainstone_lantern4" type="Node2D" parent="Kraeutergarten"]
+z_index = -1
+script = ExtResource("2")
+position = Vector2(9600, 800)
+kind = "stone_lantern"
+height = 260.0
+
+[node name="Hainbamboo_cluster5" type="Node2D" parent="Kraeutergarten"]
+z_index = -3
+script = ExtResource("2")
+position = Vector2(10350, 810)
+kind = "bamboo_cluster"
+height = 860.0
+flip = true
+
+[node name="Hainstone_pagoda6" type="Node2D" parent="Kraeutergarten"]
+z_index = -3
+script = ExtResource("2")
+position = Vector2(11100, 800)
+kind = "stone_pagoda"
+height = 520.0
+
+[node name="Hainstone_lantern7" type="Node2D" parent="Kraeutergarten"]
+z_index = -1
+script = ExtResource("2")
+position = Vector2(11450, 800)
+kind = "stone_lantern"
+height = 260.0
+
+[node name="HainKristall" type="Node2D" parent="Kraeutergarten"]
+script = ExtResource("12")
+position = Vector2(9500, 150)
+kind = "gem"
+id = "bamboo_gem_bridge"
+
+[node name="HainKristallWind" type="Node2D" parent="Kraeutergarten"]
+script = ExtResource("12")
+position = Vector2(11020, -190)
+kind = "gem"
+id = "bamboo_gem_canopy"
+
+[node name="HainGlocke4" type="Node2D" parent="Kraeutergarten"]
+script = ExtResource("12")
+position = Vector2(11500, 800)
+kind = "bell"
+id = "bamboo_chime_4"
+content = "bamboo"
+
+[node name="HainItem4" type="Node2D" parent="Kraeutergarten"]
+script = ExtResource("6")
+position = Vector2(3650, -150)
+id = "bamboo_lotus_4"
+kind = "lotus"
+
+[node name="HainItem5" type="Node2D" parent="Kraeutergarten"]
+script = ExtResource("6")
+position = Vector2(1720, 330)
+id = "bamboo_lotus_5"
+kind = "lotus"
+
+[node name="HainGlocke3" type="Node2D" parent="Kraeutergarten"]
+script = ExtResource("12")
+position = Vector2(7450, 160)
+kind = "bell"
+id = "bamboo_chime_1"
+content = "bamboo"
+
+[node name="Bao" type="Node2D" parent="Kraeutergarten"]
+script = ExtResource("13")
+position = Vector2(820, 800)
+label = "Bao (Quest: Mondlotus)"
+character = "bao"
+
+[node name="HainHinweis1" type="Node2D" parent="Kraeutergarten"]
+script = ExtResource("3")
+position = Vector2(8340, 800)
+text = "Lins Kräutergarten. Die blauen Rivalen haben ihn verwüstet – und die Windspiele schweigen."
+
+[node name="HainHinweis2" type="Node2D" parent="Kraeutergarten"]
+script = ExtResource("3")
+position = Vector2(9650, 800)
+text = "Die Feder trägt dich auf den Turm. Dort oben hängt ein Windspiel und blüht ein Mondlotus."
+
+[node name="HainHinweis3" type="Node2D" parent="Kraeutergarten"]
+script = ExtResource("3")
+position = Vector2(10900, 800)
+text = "Der Aufwind trägt dich in die Wipfel. Wer oben bleibt, findet Lotus und Kristall."
+
+[node name="Moos10b" type="Node2D" parent="Kraeutergarten"]
+script = ExtResource("1")
+position = Vector2(10860, 800)
+kind = 3
+width = 2540.0

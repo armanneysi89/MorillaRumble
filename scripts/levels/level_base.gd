@@ -45,7 +45,8 @@ var checkpoints := []
 var pickups := []
 ## [x, y (Fußpunkt)]
 var dummies := []
-## [name, x, y (Fußpunkt), Figur] – NPCs, die das Levelskript selbst aufbaut (Baby Mo, Vitali).
+## [name, x, y (Fußpunkt), Figur] – NPCs. Quest-Auftraggeber (SideQuests.GIVERS) baut LevelBase selbst,
+## alle anderen (Baby Mo, Vitali) das Levelskript.
 var npcs := []
 ## [x, y (Fußpunkt)]
 var thrones := []
@@ -53,7 +54,7 @@ var thrones := []
 var slabs := []
 ## [id, x, y (Fußpunkt), Arena-Breite]
 var bosses := []
-## [Art, id, x, y (Fußpunkt), Inhalt, Höhe] – Kisten, Federn, Stacheln, Aufwinde und freie Kristalle.
+## [Art, id, x, y (Fußpunkt), Inhalt, Höhe] – Kisten, Federn, Stacheln, Aufwinde, freie Kristalle und Quest-Glocken.
 var elements := []
 
 var player: Morilla
@@ -233,6 +234,17 @@ func _build_props() -> void:
 		add_child(slab)
 		slab_nodes.append(slab)
 	_build_elements()
+	_build_quest_givers()
+
+
+func _build_quest_givers() -> void:
+	for n in npcs:
+		if not SideQuests.GIVERS.has(n[3]):
+			continue
+		var giver := QuestGiver.new()
+		giver.giver_id = n[3]
+		giver.position = Vector2(n[1], n[2])
+		add_child(giver)
 
 
 ## Kisten, Federn, Stacheln, Aufwinde und freie Kristalle. Die IDs landen im Weltzustand,
@@ -262,6 +274,12 @@ func _build_elements() -> void:
 				vent.position = pos
 				vent.height = e[5]
 				add_child(vent)
+			"bell":
+				var bell := QuestBell.new()
+				bell.bell_id = id
+				bell.style = e[4] if e[4] != "" else level_id
+				bell.position = pos
+				add_child(bell)
 			"gem":
 				var gem := ScrollPickup.new()
 				gem.pickup_id = id

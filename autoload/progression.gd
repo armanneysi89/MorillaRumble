@@ -6,6 +6,8 @@ extends Node
 signal belt_changed(belt_id: String)
 signal ability_unlocked(ability_id: String)
 signal task_changed
+## Nebenquest angenommen, Fortschritt geändert oder abgeschlossen (siehe SideQuests).
+signal side_quests_changed
 
 const BELTS: PackedStringArray = ["white", "blue", "purple", "brown", "black"]
 const BELT_PATH := "res://resources/belts/%s.tres"
@@ -204,3 +206,123 @@ func task_text() -> String:
 
 func main_goal_text() -> String:
 	return MAIN_GOAL if quest_state("main_goal") == "active" else ""
+
+
+# --- Nebenquests (Daten in SideQuests) ---
+
+## "" (nicht angenommen), "active" oder "done".
+func side_state(quest_id: String) -> String:
+	return quest_state("side_" + quest_id)
+
+
+func side_progress(quest_id: String) -> int:
+	var q := SideQuests.get_quest(quest_id)
+	if q.is_empty():
+		return 0
+	var n := 0
+	match str(q["type"]):
+		"kill":
+			n = int(quests.get("side_%s_n" % quest_id, 0))
+		"collect":
+			n = _count_flags("pickup_" + str(q["prefix"]))
+		"hit":
+			n = _count_flags("bell_" + str(q["prefix"]))
+		"crate":
+			n = _count_flags("crate_" + str(q["prefix"]))
+	return mini(n, int(q["goal"]))
+
+
+func side_ready(quest_id: String) -> bool:
+	var q := SideQuests.get_quest(quest_id)
+	return not q.is_empty() and side_progress(quest_id) >= int(q["goal"])
+
+
+func accept_side(quest_id: String) -> void:
+	if side_state(quest_id) != "":
+		return
+	quests["side_" + quest_id] = "active"
+	save_progress()
+	side_quests_changed.emit()
+
+
+## Schließt die Quest ab und vergibt Kristalle und Leben. Heilung übernimmt der Auftraggeber (braucht den Spieler).
+func finish_side(quest_id: String) -> Dictionary:
+	var q := SideQuests.get_quest(quest_id)
+	if q.is_empty() or side_state(quest_id) == "done":
+		return {}
+	quests["side_" + quest_id] = "done"
+	var reward: Dictionary = q["reward"]
+	if reward.has("max_hp"):
+		upgrades["max_hp"] = int(upgrades.get("max_hp", 0)) + int(reward["max_hp"])
+	save_progress()
+	if reward.has("gems"):
+		add_gems(int(reward["gems"]))
+	side_quests_changed.emit()
+	return reward
+
+
+## Ein Gegner ist gefallen: zählt für aktive Jagd-Quests des Levels (optional nur ein Gegnertyp).
+func notify_kill(enemy_kind: String, level_id: String) -> void:
+	var changed := false
+	for id in SideQuests.for_level(level_id):
+		var q := SideQuests.get_quest(id)
+		if q["type"] != "kill" or side_state(id) != "active":
+			continue
+		if q.has("filter") and q["filter"] != enemy_kind:
+			continue
+		var key := "side_%s_n" % id
+		var before := int(quests.get(key, 0))
+		if before >= int(q["goal"]):
+			continue
+		quests[key] = before + 1
+		changed = true
+		_toast_progress(id)
+	if changed:
+		save_progress()
+		side_quests_changed.emit()
+
+
+## Ein Weltobjekt (Pickup, Glocke, Kiste) hat sein Flag gesetzt: Fortschritt melden, falls es zu einer Quest gehört.
+func notify_object(type: String, object_id: String) -> void:
+	var id := SideQuests.quest_for(type, object_id)
+	if id == "":
+		return
+	_toast_progress(id)
+	side_quests_changed.emit()
+
+
+## Nebenquests des Levels, die angenommen und nicht abgeschlossen sind.
+func active_side_quests(level_id := "") -> Array[String]:
+	var out: Array[String] = []
+	for id: String in SideQuests.QUESTS:
+		if side_state(id) == "active" and (level_id == "" or SideQuests.QUESTS[id]["level"] == level_id):
+			out.append(id)
+	return out
+
+
+func side_done_count() -> int:
+	var n := 0
+	for id: String in SideQuests.QUESTS:
+		if side_state(id) == "done":
+			n += 1
+	return n
+
+
+func _toast_progress(quest_id: String) -> void:
+	var q := SideQuests.get_quest(quest_id)
+	var n := side_progress(quest_id)
+	var goal := int(q["goal"])
+	if side_state(quest_id) != "active":
+		return
+	if n >= goal:
+		Game.toast("%s: %d / %d – zurück zu %s!" % [q["title"], n, goal, SideQuests.GIVERS[q["giver"]]["name"]])
+	else:
+		Game.toast("%s: %d / %d" % [q["title"], n, goal])
+
+
+func _count_flags(prefix: String) -> int:
+	var n := 0
+	for key: String in world:
+		if key.begins_with(prefix) and world[key]:
+			n += 1
+	return n

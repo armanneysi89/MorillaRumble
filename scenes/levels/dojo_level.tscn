@@ -12,13 +12,14 @@
 [ext_resource type="Script" path="res://scripts/levels/dojo_level.gd" id="10"]
 [ext_resource type="Script" path="res://scripts/levels/level_backdrop.gd" id="11"]
 [ext_resource type="Script" path="res://scripts/levels/level_element.gd" id="12"]
+[ext_resource type="Script" path="res://scripts/levels/level_npc.gd" id="13"]
 
 [node name="DojoLevel" type="Node2D"]
 script = ExtResource("10")
 
 [node name="Backdrop" type="Node2D" parent="."]
 script = ExtResource("11")
-level_width = 8700.0
+level_width = 12700.0
 
 [node name="Start" type="Node2D" parent="."]
 script = ExtResource("8")
@@ -34,7 +35,7 @@ character = "mo"
 
 [node name="Gate" type="Node2D" parent="."]
 script = ExtResource("8")
-position = Vector2(8250, 800)
+position = Vector2(12250, 800)
 label = "Ausgang"
 sprite = "res://assets/environments/dojo/props/gate.png"
 sprite_height = 520.0
@@ -93,7 +94,7 @@ width = 520.0
 script = ExtResource("1")
 position = Vector2(5600, 800)
 kind = 1
-width = 3100.0
+width = 1780.0
 
 [node name="FederRegal" type="Node2D" parent="Plattformen"]
 script = ExtResource("1")
@@ -109,31 +110,31 @@ width = 400.0
 
 [node name="RegalOst1" type="Node2D" parent="Plattformen"]
 script = ExtResource("1")
-position = Vector2(5900, 640)
+position = Vector2(9900, 640)
 kind = 2
 width = 220.0
 
 [node name="RegalOst2" type="Node2D" parent="Plattformen"]
 script = ExtResource("1")
-position = Vector2(6220, 490)
+position = Vector2(10220, 490)
 kind = 2
 width = 220.0
 
 [node name="RegalOst3" type="Node2D" parent="Plattformen"]
 script = ExtResource("1")
-position = Vector2(6540, 340)
+position = Vector2(10540, 340)
 kind = 2
 width = 220.0
 
 [node name="RegalOst4" type="Node2D" parent="Plattformen"]
 script = ExtResource("1")
-position = Vector2(6860, 200)
+position = Vector2(10860, 200)
 kind = 2
 width = 240.0
 
 [node name="Hochgang" type="Node2D" parent="Plattformen"]
 script = ExtResource("1")
-position = Vector2(7000, 200)
+position = Vector2(11000, 200)
 kind = 2
 width = 280.0
 
@@ -295,7 +296,7 @@ height = 820.0
 [node name="cherry_tree2" type="Node2D" parent="Dekor"]
 script = ExtResource("2")
 z_index = -3
-position = Vector2(6650, 810)
+position = Vector2(10650, 810)
 kind = "cherry_tree"
 height = 760.0
 flip = true
@@ -303,14 +304,14 @@ flip = true
 [node name="cherry_tree3" type="Node2D" parent="Dekor"]
 script = ExtResource("2")
 z_index = -3
-position = Vector2(7450, 810)
+position = Vector2(11450, 810)
 kind = "cherry_tree"
 height = 840.0
 
 [node name="cherry_tree4" type="Node2D" parent="Dekor"]
 script = ExtResource("2")
 z_index = -3
-position = Vector2(8450, 810)
+position = Vector2(12450, 810)
 kind = "cherry_tree"
 height = 800.0
 flip = true
@@ -318,21 +319,21 @@ flip = true
 [node name="lantern7" type="Node2D" parent="Dekor"]
 script = ExtResource("2")
 z_index = -1
-position = Vector2(6250, 360)
+position = Vector2(10250, 360)
 kind = "lantern"
 height = 170.0
 
 [node name="lantern8" type="Node2D" parent="Dekor"]
 script = ExtResource("2")
 z_index = -1
-position = Vector2(7050, 360)
+position = Vector2(11050, 360)
 kind = "lantern"
 height = 170.0
 
 [node name="lantern9" type="Node2D" parent="Dekor"]
 script = ExtResource("2")
 z_index = -1
-position = Vector2(7850, 360)
+position = Vector2(11850, 360)
 kind = "lantern"
 height = 170.0
 
@@ -395,7 +396,7 @@ text = "Der Aufwind trägt dich nach oben. Halte die Richtung, dann landest du a
 
 [node name="Hinweis12" type="Node2D" parent="Hinweise"]
 script = ExtResource("3")
-position = Vector2(6900, 800)
+position = Vector2(10900, 800)
 text = "Stacheln lassen sich nicht besiegen – springe darüber oder nutze den Dash."
 
 [node name="Gegner" type="Node2D" parent="."]
@@ -454,8 +455,8 @@ position = Vector2(1950, 800)
 
 [node name="Arena" type="Node2D" parent="."]
 script = ExtResource("9")
-position = Vector2(6020, 800)
-rect = Rect2(5900.0, -700.0, 1600.0, 1780.0)
+position = Vector2(10020, 800)
+rect = Rect2(9900, -700.0, 1600.0, 1780.0)
 
 [node name="Welle1" type="Node2D" parent="Arena"]
 
@@ -498,7 +499,7 @@ kind = "spring"
 
 [node name="Stachel1" type="Node2D" parent="Elemente"]
 script = ExtResource("12")
-position = Vector2(6500, 800)
+position = Vector2(10500, 800)
 kind = "spike"
 
 [node name="Aufwind1" type="Node2D" parent="Elemente"]
@@ -521,7 +522,7 @@ id = "dojo_gem_wind"
 
 [node name="KristallHochgang" type="Node2D" parent="Elemente"]
 script = ExtResource("12")
-position = Vector2(7150, 90)
+position = Vector2(11150, 90)
 kind = "gem"
 id = "dojo_gem_high"
 
@@ -535,3 +536,275 @@ script = ExtResource("4")
 position = Vector2(1280, 0)
 patrol_range = 80.0
 
+[node name="Dojogarten" type="Node2D" parent="."]
+
+[node name="GartenStufe1" type="Node2D" parent="Dojogarten"]
+script = ExtResource("1")
+position = Vector2(6350, 650)
+kind = 2
+width = 230.0
+
+[node name="GartenStufe2" type="Node2D" parent="Dojogarten"]
+script = ExtResource("1")
+position = Vector2(6670, 500)
+kind = 2
+width = 230.0
+
+[node name="GartenStufe3" type="Node2D" parent="Dojogarten"]
+script = ExtResource("1")
+position = Vector2(6990, 360)
+kind = 2
+width = 240.0
+
+[node name="GartenBruecke" type="Node2D" parent="Dojogarten"]
+script = ExtResource("1")
+position = Vector2(7280, 240)
+kind = 2
+width = 560.0
+
+[node name="GartenBoden2" type="Node2D" parent="Dojogarten"]
+script = ExtResource("1")
+position = Vector2(7660, 800)
+kind = 1
+width = 1220.0
+
+[node name="GartenFeder" type="Node2D" parent="Dojogarten"]
+script = ExtResource("12")
+position = Vector2(8130, 800)
+kind = "spring"
+
+[node name="GartenFederturm" type="Node2D" parent="Dojogarten"]
+script = ExtResource("1")
+position = Vector2(8020, 110)
+kind = 2
+width = 320.0
+
+[node name="GartenAufwind" type="Node2D" parent="Dojogarten"]
+script = ExtResource("12")
+position = Vector2(9350, 800)
+kind = "wind"
+height = 950.0
+
+[node name="GartenWindwipfel" type="Node2D" parent="Dojogarten"]
+script = ExtResource("1")
+position = Vector2(9220, -100)
+kind = 2
+width = 400.0
+
+[node name="GartenStachel" type="Node2D" parent="Dojogarten"]
+script = ExtResource("12")
+position = Vector2(8460, 800)
+kind = "spike"
+
+[node name="cp_garden" type="Node2D" parent="Dojogarten"]
+script = ExtResource("5")
+position = Vector2(6030, 800)
+id = "cp_garden"
+
+[node name="Kenji" type="Node2D" parent="Dojogarten"]
+script = ExtResource("13")
+position = Vector2(6320, 800)
+label = "Kenji (Quest: Verlorene Gürtel)"
+character = "kenji"
+
+[node name="GartenItem1" type="Node2D" parent="Dojogarten"]
+script = ExtResource("6")
+position = Vector2(7580, 150)
+id = "dojo_belt_1"
+kind = "belt"
+
+[node name="GartenItem2" type="Node2D" parent="Dojogarten"]
+script = ExtResource("6")
+position = Vector2(8130, 20)
+id = "dojo_belt_2"
+kind = "belt"
+
+[node name="GartenItem3" type="Node2D" parent="Dojogarten"]
+script = ExtResource("6")
+position = Vector2(9440, -190)
+id = "dojo_belt_3"
+kind = "belt"
+
+[node name="GartenGlocke1" type="Node2D" parent="Dojogarten"]
+script = ExtResource("12")
+position = Vector2(8280, 110)
+kind = "bell"
+id = "dojo_bell_2"
+content = "dojo"
+
+[node name="GartenGlocke2" type="Node2D" parent="Dojogarten"]
+script = ExtResource("12")
+position = Vector2(7140, 800)
+kind = "bell"
+id = "dojo_bell_3"
+content = "dojo"
+
+[node name="GartenGegner1" type="Node2D" parent="Dojogarten"]
+script = ExtResource("4")
+position = Vector2(6780, 800)
+patrol_range = 140.0
+
+[node name="GartenGegner2" type="Node2D" parent="Dojogarten"]
+script = ExtResource("4")
+position = Vector2(7130, 800)
+patrol_range = 110.0
+enemy_type = "rival"
+
+[node name="GartenGegner3" type="Node2D" parent="Dojogarten"]
+script = ExtResource("4")
+position = Vector2(7840, 800)
+patrol_range = 110.0
+
+[node name="GartenGegner4" type="Node2D" parent="Dojogarten"]
+script = ExtResource("4")
+position = Vector2(8330, 800)
+patrol_range = 110.0
+
+[node name="GartenGegner5" type="Node2D" parent="Dojogarten"]
+script = ExtResource("4")
+position = Vector2(8730, 800)
+patrol_range = 70.0
+enemy_type = "rival"
+
+[node name="GartenGegner6" type="Node2D" parent="Dojogarten"]
+script = ExtResource("4")
+position = Vector2(9300, 800)
+patrol_range = 100.0
+
+[node name="GartenKiste1" type="Node2D" parent="Dojogarten"]
+script = ExtResource("12")
+position = Vector2(7280, 800)
+kind = "crate"
+id = "dojo_crate_c"
+content = "tea"
+
+[node name="GartenKiste2" type="Node2D" parent="Dojogarten"]
+script = ExtResource("12")
+position = Vector2(7930, 800)
+kind = "crate"
+id = "dojo_crate_d"
+content = "gem"
+
+[node name="Gartentorii1" type="Node2D" parent="Dojogarten"]
+z_index = -3
+script = ExtResource("2")
+position = Vector2(6500, 810)
+kind = "torii"
+height = 560.0
+
+[node name="Gartenmakiwara2" type="Node2D" parent="Dojogarten"]
+z_index = -1
+script = ExtResource("2")
+position = Vector2(6880, 800)
+kind = "makiwara"
+height = 230.0
+
+[node name="Gartencherry_tree3" type="Node2D" parent="Dojogarten"]
+z_index = -3
+script = ExtResource("2")
+position = Vector2(7530, 810)
+kind = "cherry_tree"
+height = 820.0
+
+[node name="Gartenstone_lantern4" type="Node2D" parent="Dojogarten"]
+z_index = -1
+script = ExtResource("2")
+position = Vector2(7880, 800)
+kind = "stone_lantern"
+height = 260.0
+
+[node name="Gartencherry_tree5" type="Node2D" parent="Dojogarten"]
+z_index = -3
+script = ExtResource("2")
+position = Vector2(8580, 810)
+kind = "cherry_tree"
+height = 760.0
+flip = true
+
+[node name="Gartenstone_lantern6" type="Node2D" parent="Dojogarten"]
+z_index = -1
+script = ExtResource("2")
+position = Vector2(9180, 800)
+kind = "stone_lantern"
+height = 260.0
+
+[node name="Gartentorii7" type="Node2D" parent="Dojogarten"]
+z_index = -3
+script = ExtResource("2")
+position = Vector2(9580, 810)
+kind = "torii"
+height = 520.0
+flip = true
+
+[node name="Gartenlantern8" type="Node2D" parent="Dojogarten"]
+z_index = -1
+script = ExtResource("2")
+position = Vector2(8230, 330)
+kind = "lantern"
+height = 170.0
+
+[node name="Gartenlantern9" type="Node2D" parent="Dojogarten"]
+z_index = -1
+script = ExtResource("2")
+position = Vector2(7130, 330)
+kind = "lantern"
+height = 170.0
+
+[node name="Gartenbonsai10" type="Node2D" parent="Dojogarten"]
+z_index = -1
+script = ExtResource("2")
+position = Vector2(8980, 800)
+kind = "bonsai"
+height = 200.0
+
+[node name="GartenKristall" type="Node2D" parent="Dojogarten"]
+script = ExtResource("12")
+position = Vector2(7780, 150)
+kind = "gem"
+id = "dojo_gem_garden"
+
+[node name="GartenKristallWind" type="Node2D" parent="Dojogarten"]
+script = ExtResource("12")
+position = Vector2(9300, -190)
+kind = "gem"
+id = "dojo_gem_canopy"
+
+[node name="GartenItem4" type="Node2D" parent="Dojogarten"]
+script = ExtResource("6")
+position = Vector2(4820, 70)
+id = "dojo_belt_4"
+kind = "belt"
+
+[node name="GartenGlocke3" type="Node2D" parent="Dojogarten"]
+script = ExtResource("12")
+position = Vector2(5050, 160)
+kind = "bell"
+id = "dojo_bell_1"
+content = "dojo"
+
+[node name="Hana" type="Node2D" parent="Dojogarten"]
+script = ExtResource("13")
+position = Vector2(2380, 800)
+label = "Oma Hana (Quests: Hüllenjagd, Weckglocken)"
+character = "hana"
+
+[node name="GartenHinweis1" type="Node2D" parent="Dojogarten"]
+script = ExtResource("3")
+position = Vector2(6620, 800)
+text = "Der Dojo-Garten. Wer ein ! über dem Kopf trägt, hat eine Aufgabe für dich. Esc zeigt alle Nebenquests."
+
+[node name="GartenHinweis2" type="Node2D" parent="Dojogarten"]
+script = ExtResource("3")
+position = Vector2(7930, 800)
+text = "Die Sprungfeder trägt dich auf den Glockenturm. Glocken läuten, wenn du sie schlägst (J / X)."
+
+[node name="GartenHinweis3" type="Node2D" parent="Dojogarten"]
+script = ExtResource("3")
+position = Vector2(9180, 800)
+text = "Ein zweiter Aufwind: Oben im Kirschwipfel liegt noch etwas."
+
+[node name="Stein6b" type="Node2D" parent="Dojogarten"]
+script = ExtResource("1")
+position = Vector2(9140, 800)
+kind = 1
+width = 3560.0

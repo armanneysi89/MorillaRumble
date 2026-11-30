@@ -12,6 +12,12 @@ const PORTRAITS := {
 	"Coach Arman": "res://assets/ui/arman_portrait.png",
 	"Baby Mo": "res://assets/ui/baby_mo_portrait.png",
 	"Coach Vitali": "res://assets/ui/vitali_portrait.png",
+	"Kenji": "res://assets/ui/kenji_portrait.png",
+	"Oma Hana": "res://assets/ui/hana_portrait.png",
+	"Bao": "res://assets/ui/bao_portrait.png",
+	"Lin": "res://assets/ui/lin_portrait.png",
+	"Grete": "res://assets/ui/grete_portrait.png",
+	"Pip": "res://assets/ui/pip_portrait.png",
 }
 
 var _root: Control

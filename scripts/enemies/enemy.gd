@@ -276,6 +276,8 @@ func _die() -> void:
 	velocity.x = -facing * 120.0
 	Sound.sfx("enemy_down")
 	Effects.burst(get_parent(), global_position + Vector2(0, -90), Color(0.65, 0.45, 0.95), 18, 380.0, 0.6, 8.0)
+	var level := get_tree().current_scene as LevelBase
+	Progression.notify_kill(data.spec_key, level.level_id if level else "")
 	died.emit(self)
 	var tw := create_tween()
 	tw.tween_interval(0.7)

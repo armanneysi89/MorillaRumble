@@ -104,6 +104,7 @@ func _break(announce: bool, heavy := false) -> void:
 	_shape.set_deferred("disabled", true)
 	collision_layer = 0
 	if announce:
+		Progression.notify_object("crate", crate_id)
 		Sound.sfx("crate_break")
 		Game.shake(0.22 if heavy else 0.12)
 		Game.hit_stop(0.05)

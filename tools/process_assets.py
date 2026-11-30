@@ -50,6 +50,13 @@ CHARACTERS = {
     "baby_mo": (OUT / "characters/coaches/baby_mo", (760, 640), 620, 560, "ref/baby_mo_ref", {}),
     "vitali": (OUT / "characters/coaches/vitali", (640, 560), 540, 450, "ref/vitali_ref", {}),
     "ironback": (OUT / "characters/enemies/ironback", (760, 620), 600, 540, "ref/ironback_ref", {}),
+    # Quest-Auftraggeber (tools/gen_quests.py): Die Idle-Pose ist zugleich Referenz für die Zielhöhe.
+    "kenji": (OUT / "characters/npcs/kenji", (560, 460), 450, 350, "kenji_idle_001", {}),
+    "hana": (OUT / "characters/npcs/hana", (560, 460), 450, 250, "hana_idle_001", {}),
+    "bao": (OUT / "characters/npcs/bao", (560, 460), 450, 290, "bao_idle_001", {}),
+    "lin": (OUT / "characters/npcs/lin", (560, 460), 450, 350, "lin_idle_001", {}),
+    "grete": (OUT / "characters/npcs/grete", (560, 460), 450, 345, "grete_idle_001", {}),
+    "pip": (OUT / "characters/npcs/pip", (560, 460), 450, 270, "pip_idle_001", {}),
 }
 # Schwebende Figuren werden am Schwerpunkt statt am Fußpunkt ausgerichtet.
 CENTERED = {"octopus", "bear"}
@@ -57,7 +64,8 @@ CENTERED = {"octopus", "bear"}
 ENCLOSED = {"octopus", "bear", "bamboo_cluster", "bamboo_stalks", "tea_jar", "bonsai", "stone_pagoda",
             "quarry_arch", "quarry_crane", "quarry_rope", "quarry_waterfall", "quarry_rock", "quarry_pillar",
             "belt_throne", "belt_throne_base", "belt_throne_cascade", "break_slab",
-            "crate", "spring_pad", "spike_trap", "wind_vent"}
+            "crate", "spring_pad", "spike_trap", "wind_vent",
+            "bell_dojo", "bell_bamboo", "bell_quarry", "torii", "makiwara", "mine_cart", "ore_pile", "moon_shrine"}
 
 # Roh-Name -> (Zieldatei, Maximalgröße längste Seite oder None)
 PROPS = "environments/dojo/props"
@@ -107,6 +115,21 @@ PROP_SOURCES = {
     "belt_throne_cascade": ("environments/quarry/props/belt_throne_cascade.png", 1536),
     "break_slab": ("environments/quarry/props/break_slab.png", 1024),
     "baby_mo_portrait": ("ui/baby_mo_portrait.png", 512),
+    # Nebenquests (tools/gen_quests.py): Porträts, Quest-Gegenstände, Quest-Glocken und Dekor der neuen Abschnitte.
+    "kenji_portrait": ("ui/kenji_portrait.png", 512), "hana_portrait": ("ui/hana_portrait.png", 512),
+    "bao_portrait": ("ui/bao_portrait.png", 512), "lin_portrait": ("ui/lin_portrait.png", 512),
+    "grete_portrait": ("ui/grete_portrait.png", 512), "pip_portrait": ("ui/pip_portrait.png", 512),
+    "quest_belt": (f"{PROPS}/quest_belt.png", 256),
+    "quest_lotus": ("environments/bamboo/props/quest_lotus.png", 256),
+    "quest_ore": ("environments/quarry/props/quest_ore.png", 256),
+    "bell_dojo": (f"{PROPS}/bell_dojo.png", 512),
+    "bell_bamboo": ("environments/bamboo/props/bell_bamboo.png", 512),
+    "bell_quarry": ("environments/quarry/props/bell_quarry.png", 512),
+    "torii": (f"{PROPS}/torii.png", 1024), "makiwara": (f"{PROPS}/makiwara.png", 512),
+    "lotus_pond": ("environments/bamboo/props/lotus_pond.png", 1024),
+    "moon_shrine": ("environments/bamboo/props/moon_shrine.png", 768),
+    "mine_cart": ("environments/quarry/props/mine_cart.png", 768),
+    "ore_pile": ("environments/quarry/props/ore_pile.png", 768),
 }
 BACKGROUNDS = {"bg_dojo": "environments/dojo/bg_dojo.png", "bg_garden": "environments/dojo/bg_garden.png",
                "bg_bamboo": "environments/bamboo/bg_bamboo.png", "menu2_b": "ui/menu_bg.png",

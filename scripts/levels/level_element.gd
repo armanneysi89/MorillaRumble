@@ -2,10 +2,10 @@
 class_name LevelElement
 extends LevelMarker
 
-## Platzhalter für die neuen Spielelemente (Kiste, Feder, Stachel, Aufwind, Kristall).
+## Platzhalter für die Spielelemente (Kiste, Feder, Stachel, Aufwind, Kristall, Quest-Glocke).
 ## Position = Fußpunkt. LevelBase baut daraus das echte Objekt.
 
-@export_enum("crate", "spring", "spike", "wind", "gem") var kind := "crate":
+@export_enum("crate", "spring", "spike", "wind", "gem", "bell") var kind := "crate":
 	set(value):
 		kind = value
 		queue_redraw()
@@ -14,7 +14,7 @@ extends LevelMarker
 	set(value):
 		id = value
 		queue_redraw()
-## Nur für Kisten: Inhalt ("" = leer, "gem", "tea").
+## Kisten: Inhalt ("" = leer, "gem", "tea"). Glocken: Stil ("dojo", "bamboo", "quarry"; leer = Level).
 @export var content := "":
 	set(value):
 		content = value
@@ -48,6 +48,11 @@ func _draw() -> void:
 			draw_rect(Rect2(-WindVent.WIDTH * 0.5, -height, WindVent.WIDTH, height), Color(0.55, 0.8, 1.0, 0.12))
 			draw_line(Vector2(0, 0), Vector2(0, -height), Color(0.6, 0.85, 1.0, 0.7), 4.0)
 			draw_caption("Aufwind", Vector2(0, -height - 24.0), 22, Color("a8d8ff"))
+		"bell":
+			var path: String = SideQuests.BELL_TEXTURES.get(content, SideQuests.BELL_TEXTURES["dojo"])
+			if not draw_sprite(path, QuestBell.HEIGHT):
+				draw_rect(Rect2(-40, -QuestBell.HEIGHT, 80, QuestBell.HEIGHT), Color(0.9, 0.7, 0.3, 0.6))
+			draw_caption("Glocke %s" % id, Vector2(0, -QuestBell.HEIGHT - 24.0), 22, Color("ffd9a0"))
 		"gem":
 			if not draw_sprite(ScrollPickup.GEM_TEX_PATH, ScrollPickup.GEM_HEIGHT, false, true):
 				draw_rect(Rect2(-20, -20, 40, 40), Color(1.0, 0.85, 0.4, 0.7))

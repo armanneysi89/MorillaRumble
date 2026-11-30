@@ -54,7 +54,7 @@ func _run() -> void:
 		_check("Vitali vor der Gürtelkaskade", level._vitali.z_index > 2)
 	_check("Heller Himmel", level.sky_top.v > 0.5 and level.sky_bottom.v > 0.8)
 	_check("Steinbruch-Hintergrund", level.far_background.contains("quarry"))
-	_check("Levelbreite 9600", is_equal_approx(level.level_width, 9600.0))
+	_check("Levelbreite 13600", is_equal_approx(level.level_width, 13600.0))
 	_shot("00_start")
 	match mode:
 		"flow", "skip":
@@ -83,15 +83,16 @@ func _load_level() -> Node:
 ## Prüft, dass alle Elemente auf festem Boden stehen und links nach rechts sortiert sind.
 func _check_layout(level: Node) -> void:
 	var ground: Array = level.platforms.filter(func(p: Array) -> bool: return p[0] == PlatformBlock.Kind.ROCK)
-	_check("Drei Felsböden", ground.size() == 3)
+	# Sechs Felsböden: Vorhof, Schlucht-Abschnitt, drei Stücke im Alten Schacht, Boss-Plateau.
+	ground.sort_custom(func(a: Array, b: Array) -> bool: return a[1] < b[1])
+	_check("Sechs Felsböden", ground.size() == 6)
 	var gaps := []
 	for i in range(ground.size() - 1):
 		gaps.append(ground[i + 1][1] - (ground[i][1] + ground[i][3]))
-	_check("Zwei Schluchten", gaps.size() == 2)
-	_check("Schlucht 1 vorhanden (> 0)", gaps[0] > 0.0)
-	_check("Schlucht 2 vorhanden (> 0)", gaps[1] > 0.0)
-	_check("Schlucht 1 überwindbar (<= 420)", gaps[0] <= 420.0)
-	_check("Schlucht 2 überwindbar (<= 420)", gaps[1] <= 420.0)
+	_check("Fünf Schluchten", gaps.size() == 5)
+	for i in gaps.size():
+		_check("Schlucht %d vorhanden (> 0)" % (i + 1), gaps[i] > 0.0)
+		_check("Schlucht %d überwindbar (<= 420)" % (i + 1), gaps[i] <= 420.0)
 	# Alles, was auf dem Boden steht, muss über einem Felsboden liegen.
 	var on_ground := []
 	for e in level.enemies:
@@ -111,7 +112,7 @@ func _check_layout(level: Node) -> void:
 	on_ground.append(["Baby Mo", level._baby_mo.position.x])
 	on_ground.append(["Vitali", level._vitali.position.x])
 	on_ground.append(["Start", level.start.x])
-	on_ground.append(["Ausgang", level._gate.position.x])
+	on_ground.append(["Ausgang", level.gate.position.x])
 	var floating := []
 	for item in on_ground:
 		var x: float = item[1]
@@ -128,7 +129,7 @@ func _check_layout(level: Node) -> void:
 	_check("Baby Mo vor Thron", level._baby_mo.position.x < level._throne.position.x)
 	_check("Thron vor Bruchplatte", level._throne.position.x < level._slab.position.x)
 	_check("Bruchplatte vor Boss", level._slab.position.x < level._boss.position.x)
-	_check("Boss vor Ausgang", level._boss.position.x < level._gate.position.x)
+	_check("Boss vor Ausgang", level._boss.position.x < level.gate.position.x)
 	# Sammelobjekte hängen über Plattformen.
 	for p in level.pickups:
 		var x: float = p[1]
@@ -153,6 +154,7 @@ func _run_traverse(level: Node) -> void:
 		e.queue_free()
 	await _frames(2)
 	var ground: Array = level.platforms.filter(func(p: Array) -> bool: return p[0] == PlatformBlock.Kind.ROCK)
+	ground.sort_custom(func(a: Array, b: Array) -> bool: return a[1] < b[1])
 	for i in range(ground.size() - 1):
 		var edge: float = ground[i][1] + ground[i][3]
 		var target: float = ground[i + 1][1]

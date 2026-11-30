@@ -205,7 +205,27 @@ const IRONBACK := {
 	},
 }
 
-const ALL := {"morilla": MORILLA, "recruit": RECRUIT, "mo": MO, "rival": RIVAL, "arman": ARMAN, "octopus": OCTOPUS,
-	"bear": BEAR, "baby_mo": BABY_MO, "vitali": VITALI, "ironback": IRONBACK}
+## Quest-Auftraggeber: gleiche Leinwand wie Coach Mo, je ein Idle- und ein Sprech-Frame (tools/gen_quests.py).
+## Die Größenunterschiede (Oma Hana und Pip klein, Grete kräftig) stecken bereits in den Frames (process_assets.py).
+static func _npc(key: String) -> Dictionary:
+	return {
+		"prefix": key,
+		"root": "res://assets/characters/npcs/" + key,
+		"canvas": Vector2(560, 460),
+		"anchor_y": 450.0,
+		"scale": 0.7,
+		"faces": -1,
+		"placeholder": Color(0.3, 0.3, 0.35),
+		"anims": {
+			"idle": ["", 3.0, true],
+			"talk": ["", 4.0, true],
+		},
+	}
+
+
+static var ALL := {"morilla": MORILLA, "recruit": RECRUIT, "mo": MO, "rival": RIVAL, "arman": ARMAN, "octopus": OCTOPUS,
+	"bear": BEAR, "baby_mo": BABY_MO, "vitali": VITALI, "ironback": IRONBACK,
+	"kenji": _npc("kenji"), "hana": _npc("hana"), "bao": _npc("bao"), "lin": _npc("lin"), "grete": _npc("grete"),
+	"pip": _npc("pip")}
 static func get_spec(key: String) -> Dictionary:
 	return ALL[key]

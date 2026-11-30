@@ -2,14 +2,14 @@
 class_name LevelNpc
 extends LevelMarker
 
-## NPC-Platzhalter (Fußpunkt) für Figuren, die das Levelskript selbst aufbaut (Baby Mo, Vitali).
-## Das Levelskript liest die Position über den Knotennamen.
+## NPC-Platzhalter (Fußpunkt). Quest-Auftraggeber (kenji, hana, bao, lin, grete, pip) baut LevelBase selbst;
+## andere Figuren (Baby Mo, Vitali) baut das Levelskript und liest die Position über den Knotennamen.
 
 @export var label := "":
 	set(value):
 		label = value
 		queue_redraw()
-@export_enum("none", "baby_mo", "vitali") var character := "none":
+@export_enum("none", "baby_mo", "vitali", "kenji", "hana", "bao", "lin", "grete", "pip") var character := "none":
 	set(value):
 		character = value
 		queue_redraw()

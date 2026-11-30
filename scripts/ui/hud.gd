@@ -23,6 +23,8 @@ var _fade: ColorRect
 var _tech: Label
 var _goal: Label
 var _task: Label
+## Aktive Nebenquests des Levels mit Fortschritt.
+var _side: Label
 var _toast_tween: Tween
 var _banner_tween: Tween
 var _hp := 0
@@ -38,6 +40,7 @@ var _gems := -1
 func _ready() -> void:
 	layer = 10
 	process_mode = Node.PROCESS_MODE_ALWAYS
+	add_to_group("hud")
 	_canvas = Control.new()
 	_canvas.set_anchors_preset(Control.PRESET_FULL_RECT)
 	_canvas.mouse_filter = Control.MOUSE_FILTER_IGNORE
@@ -77,12 +80,15 @@ func _ready() -> void:
 	_canvas.add_child(objective)
 	_goal = _label(26, Color(UiTheme.TEXT, 0.7), 6)
 	_task = _label(34, UiTheme.ACCENT, 8)
-	for l: Label in [_goal, _task]:
+	_side = _label(26, Color("9fe0b0"), 6)
+	for l: Label in [_goal, _task, _side]:
 		l.horizontal_alignment = HORIZONTAL_ALIGNMENT_RIGHT
 		l.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
 		objective.add_child(l)
 	Progression.task_changed.connect(_update_task)
+	Progression.side_quests_changed.connect(_update_side)
 	_update_task()
+	_update_side()
 
 	_banner = VBoxContainer.new()
 	_banner.set_anchors_preset(Control.PRESET_CENTER)
@@ -117,6 +123,8 @@ func _ready() -> void:
 func _exit_tree() -> void:
 	if Progression.task_changed.is_connected(_update_task):
 		Progression.task_changed.disconnect(_update_task)
+	if Progression.side_quests_changed.is_connected(_update_side):
+		Progression.side_quests_changed.disconnect(_update_side)
 	if Game.toast_requested.is_connected(show_toast):
 		Game.toast_requested.disconnect(show_toast)
 	if Progression.belt_changed.is_connected(_on_belt_changed):
@@ -193,6 +201,18 @@ func _update_task() -> void:
 	_goal.visible = _goal.text != ""
 	_task.text = Progression.task_text()
 	_task.visible = _task.text != ""
+
+
+func _update_side() -> void:
+	var level := get_parent() as LevelBase
+	var lines: PackedStringArray = []
+	for id in Progression.active_side_quests(level.level_id if level else ""):
+		var q := SideQuests.get_quest(id)
+		var n := Progression.side_progress(id)
+		var suffix := "  – abgeben!" if n >= int(q["goal"]) else ""
+		lines.append("» %s  %d / %d%s" % [q["title"], n, int(q["goal"]), suffix])
+	_side.text = "\n".join(lines)
+	_side.visible = not lines.is_empty()
 
 
 func _update_tech() -> void:

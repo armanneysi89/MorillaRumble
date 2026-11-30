@@ -22,7 +22,7 @@ script = ExtResource("14")
 [node name="Backdrop" type="Node2D" parent="."]
 z_index = -100
 script = ExtResource("9")
-level_width = 9600.0
+level_width = 13600.0
 far_background = "res://assets/environments/quarry/bg_quarry.png"
 pillar_path = "res://assets/environments/quarry/props/quarry_pillar.png"
 pillar_tint = Color(0.88, 0.92, 0.98, 0.5)
@@ -49,13 +49,13 @@ script = ExtResource("11")
 height = 620.0
 
 [node name="Boss" type="Node2D" parent="."]
-position = Vector2(8400, 800)
+position = Vector2(12400, 800)
 script = ExtResource("13")
 boss_id = "ironback"
 arena_width = 1700.0
 
 [node name="Gate" type="Node2D" parent="."]
-position = Vector2(9400, 800)
+position = Vector2(13400, 800)
 script = ExtResource("8")
 label = "Ausgang"
 sprite = "res://assets/environments/dojo/props/gate.png"
@@ -76,7 +76,7 @@ kind = 5
 width = 2600.0
 
 [node name="Fels3" type="Node2D" parent="Plattformen"]
-position = Vector2(6200, 800)
+position = Vector2(10200, 800)
 script = ExtResource("1")
 kind = 5
 width = 3400.0
@@ -118,13 +118,13 @@ kind = 6
 width = 480.0
 
 [node name="Steg4" type="Node2D" parent="Plattformen"]
-position = Vector2(6400, 620)
+position = Vector2(10400, 620)
 script = ExtResource("1")
 kind = 6
 width = 260.0
 
 [node name="Treppe1" type="Node2D" parent="Plattformen"]
-position = Vector2(6900, 700)
+position = Vector2(10900, 700)
 script = ExtResource("1")
 kind = 7
 width = 420.0
@@ -141,31 +141,31 @@ kind = 6
 width = 420.0
 
 [node name="StegNord1" type="Node2D" parent="Plattformen"]
-position = Vector2(7500, 620)
+position = Vector2(11500, 620)
 script = ExtResource("1")
 kind = 6
 width = 240.0
 
 [node name="StegNord2" type="Node2D" parent="Plattformen"]
-position = Vector2(7850, 470)
+position = Vector2(11850, 470)
 script = ExtResource("1")
 kind = 6
 width = 240.0
 
 [node name="StegNord3" type="Node2D" parent="Plattformen"]
-position = Vector2(8200, 320)
+position = Vector2(12200, 320)
 script = ExtResource("1")
 kind = 6
 width = 240.0
 
 [node name="StegNord4" type="Node2D" parent="Plattformen"]
-position = Vector2(8550, 180)
+position = Vector2(12550, 180)
 script = ExtResource("1")
 kind = 6
 width = 260.0
 
 [node name="Nordaussicht" type="Node2D" parent="Plattformen"]
-position = Vector2(8700, 180)
+position = Vector2(12700, 180)
 script = ExtResource("1")
 kind = 6
 width = 300.0
@@ -342,14 +342,14 @@ height = 870.0
 
 [node name="quarry_lantern8" type="Node2D" parent="Dekor"]
 z_index = -1
-position = Vector2(6450, 800)
+position = Vector2(10450, 800)
 script = ExtResource("2")
 kind = "quarry_lantern"
 height = 240.0
 
 [node name="quarry_pillar8" type="Node2D" parent="Dekor"]
 z_index = -3
-position = Vector2(6600, 800)
+position = Vector2(10600, 800)
 script = ExtResource("2")
 kind = "quarry_pillar"
 height = 890.0
@@ -357,14 +357,14 @@ flip = true
 
 [node name="quarry_rope2" type="Node2D" parent="Dekor"]
 z_index = -3
-position = Vector2(6750, 800)
+position = Vector2(10750, 800)
 script = ExtResource("2")
 kind = "quarry_rope"
 height = 600.0
 
 [node name="quarry_lantern9" type="Node2D" parent="Dekor"]
 z_index = -1
-position = Vector2(7150, 800)
+position = Vector2(11150, 800)
 script = ExtResource("2")
 kind = "quarry_lantern"
 height = 240.0
@@ -372,28 +372,28 @@ flip = true
 
 [node name="quarry_rock3" type="Node2D" parent="Dekor"]
 z_index = -2
-position = Vector2(7300, 800)
+position = Vector2(11300, 800)
 script = ExtResource("2")
 kind = "quarry_rock"
 height = 200.0
 
 [node name="quarry_pillar9" type="Node2D" parent="Dekor"]
 z_index = -3
-position = Vector2(7800, 800)
+position = Vector2(11800, 800)
 script = ExtResource("2")
 kind = "quarry_pillar"
 height = 900.0
 
 [node name="quarry_lantern10" type="Node2D" parent="Dekor"]
 z_index = -1
-position = Vector2(7900, 800)
+position = Vector2(11900, 800)
 script = ExtResource("2")
 kind = "quarry_lantern"
 height = 240.0
 
 [node name="quarry_pillar10" type="Node2D" parent="Dekor"]
 z_index = -3
-position = Vector2(8600, 800)
+position = Vector2(12600, 800)
 script = ExtResource("2")
 kind = "quarry_pillar"
 height = 900.0
@@ -401,7 +401,7 @@ flip = true
 
 [node name="quarry_lantern11" type="Node2D" parent="Dekor"]
 z_index = -1
-position = Vector2(9000, 800)
+position = Vector2(13000, 800)
 script = ExtResource("2")
 kind = "quarry_lantern"
 height = 240.0
@@ -409,7 +409,7 @@ flip = true
 
 [node name="quarry_pillar11" type="Node2D" parent="Dekor"]
 z_index = -3
-position = Vector2(9200, 800)
+position = Vector2(13200, 800)
 script = ExtResource("2")
 kind = "quarry_pillar"
 height = 880.0
@@ -437,7 +437,7 @@ script = ExtResource("3")
 text = "Eine markierte Bruchplatte versperrt den Weg. Nur der Suplex zerbricht sie – Schläge richten nichts aus."
 
 [node name="Hinweis5" type="Node2D" parent="Hinweise"]
-position = Vector2(7150, 800)
+position = Vector2(11150, 800)
 script = ExtResource("3")
 text = "Hinter der Treppe wartet der Eisenrücken. Weiche seinem Ansturm aus – danach taumelt er. Das ist dein Fenster."
 
@@ -481,12 +481,12 @@ enemy_type = "rival"
 patrol_range = 120.0
 
 [node name="Gegner7" type="Node2D" parent="Gegner"]
-position = Vector2(6600, 800)
+position = Vector2(10600, 800)
 script = ExtResource("4")
 patrol_range = 130.0
 
 [node name="Gegner8" type="Node2D" parent="Gegner"]
-position = Vector2(6700, 800)
+position = Vector2(10700, 800)
 script = ExtResource("4")
 enemy_type = "rival"
 patrol_range = 110.0
@@ -504,7 +504,7 @@ script = ExtResource("5")
 id = "cp_slab"
 
 [node name="cp_boss" type="Node2D" parent="Checkpoints"]
-position = Vector2(7100, 800)
+position = Vector2(11100, 800)
 script = ExtResource("5")
 id = "cp_boss"
 
@@ -516,7 +516,7 @@ script = ExtResource("6")
 id = "hp_scroll_quarry"
 
 [node name="tea_quarry" type="Node2D" parent="Sammelobjekte"]
-position = Vector2(6530, 540)
+position = Vector2(10530, 540)
 script = ExtResource("6")
 id = "tea_quarry"
 kind = "tea"
@@ -563,7 +563,7 @@ script = ExtResource("3")
 text = "Kisten zerspringen unter Schlägen und Suplex. Manche enthalten Kristalle oder einen Heiltee."
 
 [node name="HinweisStachel" type="Node2D" parent="HinweiseNeu"]
-position = Vector2(6150, 800)
+position = Vector2(10260, 800)
 script = ExtResource("3")
 text = "Stachelfeld vor dem Boss: Springe in die Lücke, nicht hinein."
 
@@ -601,12 +601,12 @@ id = "quarry_crate_c"
 content = "tea"
 
 [node name="Stachel1" type="Node2D" parent="Elemente"]
-position = Vector2(6350, 800)
+position = Vector2(10350, 800)
 script = ExtResource("15")
 kind = "spike"
 
 [node name="Stachel2" type="Node2D" parent="Elemente"]
-position = Vector2(6900, 800)
+position = Vector2(10900, 800)
 script = ExtResource("15")
 kind = "spike"
 
@@ -623,7 +623,272 @@ kind = "gem"
 id = "quarry_gem_wind"
 
 [node name="KristallAussicht" type="Node2D" parent="Elemente"]
-position = Vector2(8850, 70)
+position = Vector2(12850, 70)
 script = ExtResource("15")
 kind = "gem"
 id = "quarry_gem_view"
+
+[node name="AlterSchacht" type="Node2D" parent="."]
+
+[node name="BruchBoden1" type="Node2D" parent="AlterSchacht"]
+script = ExtResource("1")
+position = Vector2(6100, 800)
+kind = 5
+width = 1500.0
+
+[node name="BruchBoden3" type="Node2D" parent="AlterSchacht"]
+script = ExtResource("1")
+position = Vector2(9360, 800)
+kind = 5
+width = 590.0
+
+[node name="BruchStufe1" type="Node2D" parent="AlterSchacht"]
+script = ExtResource("1")
+position = Vector2(6570, 650)
+kind = 6
+width = 230.0
+
+[node name="BruchStufe2" type="Node2D" parent="AlterSchacht"]
+script = ExtResource("1")
+position = Vector2(6890, 500)
+kind = 6
+width = 230.0
+
+[node name="BruchStufe3" type="Node2D" parent="AlterSchacht"]
+script = ExtResource("1")
+position = Vector2(7210, 360)
+kind = 6
+width = 240.0
+
+[node name="BruchBruecke" type="Node2D" parent="AlterSchacht"]
+script = ExtResource("1")
+position = Vector2(7500, 240)
+kind = 6
+width = 560.0
+
+[node name="BruchBoden2" type="Node2D" parent="AlterSchacht"]
+script = ExtResource("1")
+position = Vector2(7880, 800)
+kind = 5
+width = 1220.0
+
+[node name="BruchFeder" type="Node2D" parent="AlterSchacht"]
+script = ExtResource("15")
+position = Vector2(8350, 800)
+kind = "spring"
+
+[node name="BruchFederturm" type="Node2D" parent="AlterSchacht"]
+script = ExtResource("1")
+position = Vector2(8240, 110)
+kind = 6
+width = 320.0
+
+[node name="BruchAufwind" type="Node2D" parent="AlterSchacht"]
+script = ExtResource("15")
+position = Vector2(9570, 800)
+kind = "wind"
+height = 950.0
+
+[node name="BruchWindwipfel" type="Node2D" parent="AlterSchacht"]
+script = ExtResource("1")
+position = Vector2(9440, -100)
+kind = 6
+width = 400.0
+
+[node name="BruchStachel" type="Node2D" parent="AlterSchacht"]
+script = ExtResource("15")
+position = Vector2(8680, 800)
+kind = "spike"
+
+[node name="cp_shaft" type="Node2D" parent="AlterSchacht"]
+script = ExtResource("5")
+position = Vector2(6250, 800)
+id = "cp_shaft"
+
+[node name="Pip" type="Node2D" parent="AlterSchacht"]
+script = ExtResource("10")
+position = Vector2(6540, 800)
+label = "Pip (Quests: Kistenbruch, Signalglocken)"
+character = "pip"
+
+[node name="BruchItem1" type="Node2D" parent="AlterSchacht"]
+script = ExtResource("6")
+position = Vector2(7800, 150)
+id = "quarry_ore_1"
+kind = "ore"
+
+[node name="BruchItem2" type="Node2D" parent="AlterSchacht"]
+script = ExtResource("6")
+position = Vector2(8350, 20)
+id = "quarry_ore_2"
+kind = "ore"
+
+[node name="BruchItem3" type="Node2D" parent="AlterSchacht"]
+script = ExtResource("6")
+position = Vector2(9660, -190)
+id = "quarry_ore_3"
+kind = "ore"
+
+[node name="BruchGlocke1" type="Node2D" parent="AlterSchacht"]
+script = ExtResource("15")
+position = Vector2(8500, 110)
+kind = "bell"
+id = "quarry_bell_2"
+content = "quarry"
+
+[node name="BruchGlocke2" type="Node2D" parent="AlterSchacht"]
+script = ExtResource("15")
+position = Vector2(7360, 800)
+kind = "bell"
+id = "quarry_bell_3"
+content = "quarry"
+
+[node name="BruchGegner1" type="Node2D" parent="AlterSchacht"]
+script = ExtResource("4")
+position = Vector2(7000, 800)
+patrol_range = 130.0
+
+[node name="BruchGegner2" type="Node2D" parent="AlterSchacht"]
+script = ExtResource("4")
+position = Vector2(7300, 800)
+patrol_range = 100.0
+enemy_type = "rival"
+
+[node name="BruchGegner3" type="Node2D" parent="AlterSchacht"]
+script = ExtResource("4")
+position = Vector2(8180, 800)
+patrol_range = 90.0
+
+[node name="BruchGegner4" type="Node2D" parent="AlterSchacht"]
+script = ExtResource("4")
+position = Vector2(8820, 800)
+patrol_range = 70.0
+enemy_type = "rival"
+
+[node name="BruchGegner5" type="Node2D" parent="AlterSchacht"]
+script = ExtResource("4")
+position = Vector2(9660, 800)
+patrol_range = 90.0
+
+[node name="BruchKiste1" type="Node2D" parent="AlterSchacht"]
+script = ExtResource("15")
+position = Vector2(7480, 800)
+kind = "crate"
+id = "quarry_crate_d"
+content = "gem"
+
+[node name="BruchKiste2" type="Node2D" parent="AlterSchacht"]
+script = ExtResource("15")
+position = Vector2(8050, 800)
+kind = "crate"
+id = "quarry_crate_e"
+content = ""
+
+[node name="BruchKiste3" type="Node2D" parent="AlterSchacht"]
+script = ExtResource("15")
+position = Vector2(8960, 800)
+kind = "crate"
+id = "quarry_crate_f"
+content = "tea"
+
+[node name="BruchKiste4" type="Node2D" parent="AlterSchacht"]
+script = ExtResource("15")
+position = Vector2(9820, 800)
+kind = "crate"
+id = "quarry_crate_g"
+content = "gem"
+
+[node name="Bruchmine_cart1" type="Node2D" parent="AlterSchacht"]
+z_index = -1
+script = ExtResource("2")
+position = Vector2(6800, 800)
+kind = "mine_cart"
+height = 230.0
+
+[node name="Bruchore_pile2" type="Node2D" parent="AlterSchacht"]
+z_index = -2
+script = ExtResource("2")
+position = Vector2(7200, 800)
+kind = "ore_pile"
+height = 240.0
+
+[node name="Bruchquarry_crane3" type="Node2D" parent="AlterSchacht"]
+z_index = -3
+script = ExtResource("2")
+position = Vector2(7800, 810)
+kind = "quarry_crane"
+height = 900.0
+
+[node name="Bruchquarry_lantern4" type="Node2D" parent="AlterSchacht"]
+z_index = -1
+script = ExtResource("2")
+position = Vector2(8550, 800)
+kind = "quarry_lantern"
+height = 300.0
+
+[node name="Bruchquarry_rock5" type="Node2D" parent="AlterSchacht"]
+z_index = -3
+script = ExtResource("2")
+position = Vector2(9100, 810)
+kind = "quarry_rock"
+height = 360.0
+
+[node name="Bruchquarry_lantern6" type="Node2D" parent="AlterSchacht"]
+z_index = -1
+script = ExtResource("2")
+position = Vector2(9700, 800)
+kind = "quarry_lantern"
+height = 300.0
+flip = true
+
+[node name="BruchKristall" type="Node2D" parent="AlterSchacht"]
+script = ExtResource("15")
+position = Vector2(8000, 150)
+kind = "gem"
+id = "quarry_gem_bridge"
+
+[node name="BruchKristallWind" type="Node2D" parent="AlterSchacht"]
+script = ExtResource("15")
+position = Vector2(9520, -190)
+kind = "gem"
+id = "quarry_gem_shaft"
+
+[node name="BruchItem4" type="Node2D" parent="AlterSchacht"]
+script = ExtResource("6")
+position = Vector2(5600, 70)
+id = "quarry_ore_4"
+kind = "ore"
+
+[node name="BruchItem5" type="Node2D" parent="AlterSchacht"]
+script = ExtResource("6")
+position = Vector2(3050, -130)
+id = "quarry_ore_5"
+kind = "ore"
+
+[node name="BruchGlocke3" type="Node2D" parent="AlterSchacht"]
+script = ExtResource("15")
+position = Vector2(11160, 700)
+kind = "bell"
+id = "quarry_bell_1"
+content = "quarry"
+
+[node name="Grete" type="Node2D" parent="AlterSchacht"]
+script = ExtResource("10")
+position = Vector2(470, 800)
+label = "Grete (Quest: Glutgestein)"
+character = "grete"
+
+[node name="BruchHinweis1" type="Node2D" parent="AlterSchacht"]
+script = ExtResource("3")
+position = Vector2(6840, 800)
+text = "Der alte Schacht. Pip hält hier die Stellung – sprich ihn an, bevor du weitergehst."
+
+[node name="BruchHinweis2" type="Node2D" parent="AlterSchacht"]
+script = ExtResource("3")
+position = Vector2(8150, 800)
+text = "Die Feder trägt dich zur Signalglocke. Ein Schlag genügt."
+
+[node name="BruchHinweis3" type="Node2D" parent="AlterSchacht"]
+script = ExtResource("3")
+position = Vector2(9400, 800)
+text = "Der Aufwind im Schacht trägt dich bis unter die Felskante. Dort glüht etwas."

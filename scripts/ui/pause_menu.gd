@@ -5,6 +5,7 @@ extends CanvasLayer
 
 var _root: Control
 var _first: Button
+var _log: Label
 
 
 func _ready() -> void:
@@ -34,6 +35,15 @@ func _ready() -> void:
 	title.add_theme_color_override("font_color", UiTheme.ACCENT)
 	box.add_child(title)
 
+	# Quest-Logbuch: alle Nebenquests des Levels mit Stand und Auftraggeber.
+	_log = Label.new()
+	_log.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
+	_log.add_theme_font_size_override("font_size", 28)
+	_log.add_theme_color_override("font_color", UiTheme.TEXT)
+	_log.add_theme_color_override("font_outline_color", UiTheme.INK)
+	_log.add_theme_constant_override("outline_size", 6)
+	box.add_child(_log)
+
 	_first = UiTheme.make_button("Weiter")
 	_first.pressed.connect(close)
 	box.add_child(_first)
@@ -59,6 +69,7 @@ func _unhandled_input(event: InputEvent) -> void:
 
 
 func open() -> void:
+	_log.text = _quest_log()
 	_root.visible = true
 	get_tree().paused = true
 	_first.grab_focus()
@@ -67,3 +78,21 @@ func open() -> void:
 func close() -> void:
 	_root.visible = false
 	get_tree().paused = false
+
+
+func _quest_log() -> String:
+	var level := get_parent() as LevelBase
+	if level == null:
+		return ""
+	var lines: PackedStringArray = ["NEBENQUESTS  (%d / %d erfüllt)" % [Progression.side_done_count(), SideQuests.QUESTS.size()]]
+	for id in SideQuests.for_level(level.level_id):
+		var q := SideQuests.get_quest(id)
+		var giver: String = SideQuests.GIVERS[q["giver"]]["name"]
+		match Progression.side_state(id):
+			"done":
+				lines.append("erfüllt:  %s" % q["title"])
+			"active":
+				lines.append("%s  %d / %d  (%s)" % [q["title"], Progression.side_progress(id), int(q["goal"]), giver])
+			_:
+				lines.append("???  – sprich mit %s" % giver)
+	return "\n".join(lines)
